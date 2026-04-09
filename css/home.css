@@ -265,11 +265,11 @@
 /* Map preview card floating on right */
 .hero-map-preview {
   position: absolute;
-  right: 5%;
+  right: 4%;
   top: 50%;
-  transform: translateY(-50%);
-  width: min(42%, 520px);
-  height: 420px;
+  transform: translateY(-55%);
+  width: min(30%, 360px);
+  height: 280px;
   border-radius: var(--radius-2xl);
   overflow: hidden;
   border: 1px solid var(--glass-border);
