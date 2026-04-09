@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Issue — CivicTrack</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body { background: linear-gradient(to bottom right, #f0fdf4, #f0f9ff, #f0fdf4); }
+    .report-container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .report-header { text-align: center; margin-bottom: 3rem; }
+    .report-header h1 { font-size: 2.5rem; color: #1e3a8a; margin-bottom: 0.5rem; }
+    .form-card { background: white; border-radius: 1rem; box-shadow: 0 20px 60px rgba(0,0,0,0.1); padding: 2rem; margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 600; color: #374151; margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 1rem; }
+    .issue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+    .issue-option { padding: 1rem; border: 2px solid #e5e7eb; border-radius: 0.75rem; cursor: pointer; text-align: center; }
+    .issue-option:hover { border-color: #10b981; background: #f0fdf4; }
+    .issue-option.selected { border-color: #10b981; background: #f0fdf4; }
+    .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6); }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <div class="report-header">
+      <h1>📍 Report an Issue</h1>
+      <p>Help us improve your city by reporting civic issues.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="reportForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Select Issue Type:</label>
+          <div class="issue-grid">
+            <div class="issue-option" onclick="selectIssue(this, 'pothole')">🕳️ Pothole</div>
+            <div class="issue-option" onclick="selectIssue(this, 'light')">💡 Street Light</div>
+            <div class="issue-option" onclick="selectIssue(this, 'garbage')">🗑️ Garbage</div>
+            <div class="issue-option" onclick="selectIssue(this, 'water')">💧 Water</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Issue Title:</label>
+          <input type="text" id="title" placeholder="Brief title of the issue" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <textarea id="description" rows="5" placeholder="Detailed description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="city">City:</label>
+          <select id="city" required>
+            <option>Select City</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location:</label>
+          <input type="text" id="location" placeholder="Street address or landmark" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" placeholder="your.email@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone:</label>
+          <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">📤 Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function selectIssue(el, type) {
+      document.querySelectorAll('.issue-option').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Issue reported successfully! Thank you for helping improve your city.');
+      document.getElementById('reportForm').reset();
+    }
+  </script>
+</body>
+</html>

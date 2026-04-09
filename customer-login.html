@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Login — CivicTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .login-container {
+      min-height: 100vh;
+      background: linear-gradient(to bottom right, #f0f9ff, #f0fdf4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .login-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      max-width: 450px;
+      width: 100%;
+      padding: 2rem;
+    }
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E3A8A, #1e2f6b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      ring: 2px;
+      border-color: transparent;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1), 0 0 0 2px #10B981;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 0.625rem;
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+    }
+    .divider {
+      margin: 1.5rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #e5e7eb;
+    }
+    .divider span {
+      background: white;
+      padding: 0 0.5rem;
+      color: #9ca3af;
+      font-size: 0.875rem;
+      position: relative;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+    }
+    .footer-links a {
+      color: #2563EB;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover {
+      color: #1E3A8A;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231E3A8A'/><text y='24' x='4' font-size='22'>🏛</text></svg>" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-circle">🏛</div>
+        <div>
+          <h1 style="font-size: 1.5rem; font-weight: bold; color: #1E3A8A; margin: 0;">CivicTrack</h1>
+          <p style="font-size: 0.875rem; color: #10B981; margin: 0;">Citizen Login</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="city">📍 Select Your City</label>
+          <select id="city" required>
+            <option value="">Choose a city...</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="pune">Pune</option>
+            <option value="chennai">Chennai</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">✉️ Email Address</label>
+          <input type="email" id="email" placeholder="your.email@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">🔒 Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <p style="text-align: center; font-size: 0.875rem; color: #6b7280;">
+          Don't have an account? <a href="#" style="color: #2563EB; font-weight: 600;">Sign up here</a>
+        </p>
+
+        <div class="footer-links">
+          <a href="#">Forgot Password?</a>
+          <a href="#">Help Center</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      alert(`Welcome to CivicTrack, ${email}!`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — CivicTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #0f172a, #1e3a8a, #1e293b);
+      min-height: 100vh;
+    }
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .login-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      border-radius: 1rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      max-width: 450px;
+      width: 100%;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .security-notice {
+      background: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      color: #fcd34d;
+      font-size: 0.875rem;
+    }
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+      padding-bottom: 1.5rem;
+    }
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+    }
+    .login-header h1 {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .login-header p {
+      color: #60a5fa;
+      font-size: 0.875rem;
+      margin: 0;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: rgba(15, 23, 42, 0.5);
+      color: white;
+      transition: all 0.3s;
+    }
+    .form-group input::placeholder {
+      color: rgba(148, 163, 184, 0.5);
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 0.625rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(100, 116, 139, 0.3);
+      font-size: 0.75rem;
+    }
+    .footer-links a {
+      color: #60a5fa;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover {
+      color: #93c5fd;
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231E3A8A'/><text y='24' x='4' font-size='22'>🏛</text></svg>" />
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-circle">🛡</div>
+        <div>
+          <h1>CivicTrack</h1>
+          <p>Admin Portal</p>
+        </div>
+      </div>
+
+      <div class="security-notice">
+        ⚠️ <strong>Secure Access Only</strong><br>
+        This portal is for authorized administrators only.
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="email">👤 Admin Email</label>
+          <input type="email" id="email" placeholder="admin@civictrack.gov" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">🔒 Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="form-group">
+          <label for="adminCode">🔐 Admin Code (6 digits)</label>
+          <input type="text" id="adminCode" placeholder="000000" maxlength="6" required />
+          <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem;">
+            Enter the 6-digit code from your authenticator app
+          </p>
+        </div>
+
+        <button type="submit" class="submit-btn">🛡 Access Dashboard</button>
+
+        <div class="footer-links">
+          <a href="#">Lost Access?</a>
+          <a href="#">Security Help</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      alert(`Welcome back, Admin! Dashboard access granted for ${email}.`);
+    }
+  </script>
+</body>
+</html>
