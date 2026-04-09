@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   initFilters();
+  initPillTabs();
   initViewToggle();
   initCompare();
   initFAQ();
@@ -13,6 +14,47 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileFilterToggle();
 
 });
+
+/* ── Sliding Pill Tab Filters ───────────────────────────────── */
+function initPillTabs() {
+  const slider   = document.getElementById('pill-slider');
+  const tabs     = document.querySelectorAll('.pill-tab');
+  const track    = document.querySelector('.pill-track');
+  const pillWrap = document.querySelector('.filter-pill-tabs');
+  if (!slider || !tabs.length || !track) return;
+
+  function moveSlider(tab) {
+    const trackRect  = track.getBoundingClientRect();
+    const tabRect    = tab.getBoundingClientRect();
+    const scrollLeft = pillWrap ? pillWrap.scrollLeft : 0;
+    slider.style.width = tabRect.width + 'px';
+    slider.style.left  = (tabRect.left - trackRect.left + scrollLeft) + 'px';
+  }
+
+  // Set initial slider position
+  const initActive = document.querySelector('.pill-tab.active');
+  if (initActive) setTimeout(() => moveSlider(initActive), 60);
+
+  // Reposition on resize
+  window.addEventListener('resize', () => {
+    const cur = document.querySelector('.pill-tab.active');
+    if (cur) moveSlider(cur);
+  }, { passive: true });
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      moveSlider(tab);
+      // Scroll tab into view on mobile
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      // Update filter state
+      const cat = tab.dataset.cat;
+      activeFilters.categories = cat === 'All' ? [] : [cat];
+      applyFilters();
+    });
+  });
+}
 
 /* ── Product Data ───────────────────────────────────────────── */
 const PRODUCTS = [

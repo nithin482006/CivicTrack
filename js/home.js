@@ -18,8 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Counter Animations ───────────────────────────────────────
   initCounters();
 
-  // ── Testimonials Carousel ────────────────────────────────────
-  initTestimonialsCarousel();
+  // ── Testimonials Marquee ─────────────────────────────────────
+  initTestimonialsMarquee();
 
   // ── Hero Particles ───────────────────────────────────────────
   initHeroParticles();
@@ -190,78 +190,59 @@ function initCounters() {
   counters.forEach(c => observer.observe(c));
 }
 
-/* ── Testimonials Carousel ──────────────────────────────────── */
-function initTestimonialsCarousel() {
-  const track     = document.querySelector('.testimonials-track');
-  const cards     = document.querySelectorAll('.testimonial-card');
-  const prevBtn   = document.getElementById('carousel-prev');
-  const nextBtn   = document.getElementById('carousel-next');
-  const dotsWrap  = document.querySelector('.carousel-dots');
-  if (!track || !cards.length) return;
+/* ── Testimonials — Infinite Dual-Column Marquee ────────────── */
+function initTestimonialsMarquee() {
+  const container = document.getElementById('testimonials-marquee');
+  if (!container) return;
 
-  const cardWidth  = 340 + 20; // card + gap
-  let   current    = 0;
-  let   isDragging = false;
-  let   startX     = 0;
-  let   scrollLeft = 0;
+  const data = [
+    { text: 'Reported a pothole right outside my building and saw action within days! CivicTrack made it incredibly easy.', name: 'Ravi Kumar',   city: 'Bangalore', stars: 5, service: 'Basic Reporting',        initial: 'R' },
+    { text: 'The tracking feature keeps me informed at every step. I always know what is happening with my reported issues.', name: 'Anita Sharma', city: 'Delhi',     stars: 5, service: 'SMS Alerts',            initial: 'A' },
+    { text: 'Love the map view — it is extremely intuitive. You can see at a glance what is happening across your entire neighbourhood.', name: 'Rahul Mehta',  city: 'Mumbai',    stars: 4, service: 'Geo Heatmaps',           initial: 'R' },
+    { text: 'Finally, a platform where citizen voices genuinely matter. The community voting ensures critical issues get prioritized.', name: 'Sneha Iyer',   city: 'Chennai',   stars: 5, service: 'Community Voting',       initial: 'S' },
+    { text: 'Duplicate detection is a game-changer. No more fragmented reports for the same pothole — everything consolidated beautifully.', name: 'Arjun Singh',  city: 'Pune',      stars: 4, service: 'Smart Reporting',        initial: 'A' },
+    { text: 'As a local community leader, the moderation tools keep our neighbourhood issues organized and actionable at all times.', name: 'Priya Nair',   city: 'Kochi',     stars: 5, service: 'Community Moderation',   initial: 'P' },
+    { text: 'The analytics help me understand recurring city issues and present data-backed arguments to the municipal corporation.', name: 'Vikram Patel', city: 'Ahmedabad', stars: 5, service: 'Issue Analytics',        initial: 'V' },
+    { text: 'Simple and effective. Even my parents, who are not tech-savvy, can report issues. The UI is just that intuitive.', name: 'Neha Gupta',  city: 'Jaipur',    stars: 4, service: 'Basic Reporting',        initial: 'N' },
+    { text: 'The premium features are absolutely worth it. My community has seen a dramatic improvement in issue resolution times.', name: 'Karan Verma',  city: 'Hyderabad', stars: 5, service: 'Priority Reporting',    initial: 'K' },
+  ];
 
-  // Build dots
-  const dotsCount = Math.ceil(cards.length / 3);
-  const dots = [];
-  Array.from({ length: dotsCount }).forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Slide ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap && dotsWrap.appendChild(dot);
-    dots.push(dot);
-  });
-
-  function goTo(index) {
-    current = Math.max(0, Math.min(index, dotsCount - 1));
-    track.style.transform = `translateX(-${current * cardWidth * 3}px)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  function card(t) {
+    const stars = Array.from({ length: 5 }, (_, i) =>
+      `<span style="color:${i < t.stars ? '#F59E0B' : 'rgba(255,255,255,0.15)'};font-size:13px">★</span>`
+    ).join('');
+    return `
+      <article class="testimonial-card" aria-label="Testimonial from ${t.name}">
+        <div class="testimonial-quote" aria-hidden="true">&ldquo;</div>
+        <p class="testimonial-text">${t.text}</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">${t.initial}</div>
+          <div>
+            <div class="testimonial-name">${t.name}</div>
+            <div class="testimonial-meta">${t.city}</div>
+          </div>
+          <div class="stars" aria-label="${t.stars} out of 5 stars">${stars}</div>
+        </div>
+        <span class="testimonial-service">${t.service}</span>
+      </article>`;
   }
 
-  prevBtn && prevBtn.addEventListener('click', () => goTo(current - 1));
-  nextBtn && nextBtn.addEventListener('click', () => goTo(current + 1));
+  const col1 = data.filter((_, i) => i % 2 === 0); // 5 cards — scrolls up
+  const col2 = data.filter((_, i) => i % 2 === 1); // 4 cards — scrolls down
+  const html1 = [...col1, ...col1].map(card).join('');
+  const html2 = [...col2, ...col2].map(card).join('');
 
-  // Drag / swipe
-  track.addEventListener('mousedown', e => {
-    isDragging = true;
-    startX = e.pageX - track.offsetLeft;
-    scrollLeft = current * cardWidth * 3;
-    track.classList.add('grabbing');
-  });
-  track.addEventListener('mouseleave', () => { isDragging = false; track.classList.remove('grabbing'); });
-  track.addEventListener('mouseup', e => {
-    if (!isDragging) return;
-    isDragging = false;
-    track.classList.remove('grabbing');
-    const dx = (e.pageX - track.offsetLeft) - startX;
-    if (dx < -60) goTo(current + 1);
-    else if (dx > 60) goTo(current - 1);
-  });
-  track.addEventListener('mousemove', e => {
-    if (!isDragging) return;
-    e.preventDefault();
-  });
-
-  // Touch
-  let touchStartX = 0;
-  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-  track.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (dx < -60) goTo(current + 1);
-    else if (dx > 60) goTo(current - 1);
-  });
-
-  // Auto-play
-  let autoplay = setInterval(() => goTo((current + 1) % dotsCount), 5000);
-  track.addEventListener('mouseenter', () => clearInterval(autoplay));
-  track.addEventListener('mouseleave', () => {
-    autoplay = setInterval(() => goTo((current + 1) % dotsCount), 5000);
-  });
+  container.innerHTML = `
+    <div class="testimonials-marquee">
+      <div class="marquee-fade-edge marquee-fade-top"  aria-hidden="true"></div>
+      <div class="marquee-fade-edge marquee-fade-bottom" aria-hidden="true"></div>
+      <div class="marquee-col marquee-col-up">
+        <div class="marquee-inner">${html1}</div>
+      </div>
+      <div class="marquee-col marquee-col-down">
+        <div class="marquee-inner">${html2}</div>
+      </div>
+    </div>`;
 }
 
 /* ── Hero Particles ─────────────────────────────────────────── */

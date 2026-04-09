@@ -653,3 +653,73 @@ input[type="range"]::-webkit-slider-thumb:hover {
   transition: var(--transition-fast);
 }
 .mobile-filter-btn:hover { background: rgba(255,255,255,0.1); }
+
+/* ── Sliding Pill Category Tabs ────────────────────────────── */
+.filter-pill-tabs {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.filter-pill-tabs::-webkit-scrollbar { display: none; }
+
+.pill-track {
+  display: inline-flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  position: relative;
+  min-width: 100%;
+  width: max-content;
+}
+
+.pill-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  border-radius: var(--radius-full);
+  transition: left 0.38s cubic-bezier(0.4, 0, 0.2, 1), width 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 18px rgba(37,99,235,0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pill-tab {
+  position: relative;
+  z-index: 1;
+  padding: 0.48rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+.pill-tab.active  { color: var(--color-white); }
+.pill-tab:hover:not(.active) { color: rgba(255,255,255,0.85); }
+
+/* Shop h1 immediate blur-in animation */
+.shop-header h1 {
+  animation: blur-in 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+/* Extra-rounded cards globally on shop page */
+.product-card, .filter-sidebar, .compare-modal, .faq-item {
+  border-radius: var(--radius-2xl) !important;
+}
+.btn-add-plan, .pill-tab, .pill-track {
+  border-radius: var(--radius-full) !important;
+}
+
+@media (max-width: 768px) {
+  .testimonials-marquee { grid-template-columns: 1fr; height: 480px; }
+  .marquee-col-down { display: none; }
+  .section-cta-strip { flex-direction: column; text-align: center; padding: var(--space-5); }
+}
