@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicTrack Shop — Plans, Services &amp; Pricing</title>
+  <meta name="description" content="Explore CivicTrack plans and services. From free reporting to enterprise dashboards — find the right civic tool for you." />
+  <meta name="keywords" content="civic issue tracking, plans, pricing, community tools, API, analytics" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231E3A8A'/><text y='24' x='4' font-size='22'>🏛</text></svg>" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav id="navbar" class="scrolled" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="CivicTrack Home">
+      <div class="nav-logo-icon" aria-hidden="true">🏛</div>
+      Civic<span class="accent">Track</span>
+    </a>
+
+    <button id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div id="nav-menu">
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="index.html" id="nav-home-shop">Home</a></li>
+        <li><a class="nav-link" href="index.html#features" id="nav-features-shop">Features</a></li>
+        <li><a class="nav-link active" href="shop.html" id="nav-shop-active">Shop</a></li>
+        <li><a class="nav-link" href="index.html#testimonials" id="nav-community-shop">Community</a></li>
+      </ul>
+      <div class="nav-cta-group">
+        <a href="#" class="btn btn-ghost btn-sm" id="shop-login-btn">Sign In</a>
+        <a href="index.html#hero" class="btn btn-secondary btn-sm" id="shop-report-btn">Report Issue</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SHOP HEADER
+══════════════════════════════════════════════ -->
+<header class="shop-header" aria-labelledby="shop-heading">
+  <div class="container shop-header-content">
+    <span class="eyebrow" style="display:block; margin-bottom:1rem;">All Plans &amp; Services</span>
+    <h1 id="shop-heading">Find Your Perfect <span class="gradient-text">Civic Plan</span></h1>
+    <p>From free citizen reporting to enterprise-grade city dashboards.<br />Every plan includes our core issue tracking engine.</p>
+
+    <!-- Search bar -->
+    <div style="max-width:420px; margin:2rem auto 0; display:flex; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:3rem; padding:0.4rem 0.75rem 0.4rem 1.25rem; gap:0.5rem;">
+      <span style="font-size:1rem; opacity:0.4;" aria-hidden="true">🔍</span>
+      <label for="shop-search" class="visually-hidden">Search plans</label>
+      <input type="search" id="shop-search" placeholder="Search plans, features…" aria-label="Search plans"
+        style="flex:1; background:transparent; border:none; outline:none; color:#F9FAFB; font-size:0.9rem;" />
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     SHOP CONTENT
+══════════════════════════════════════════════ -->
+<main id="shop-main" role="main">
+  <div class="container">
+    <div class="shop-layout">
+
+      <!-- ── Filter Sidebar ─────────────────────────────────── -->
+      <aside class="filter-sidebar" aria-label="Filter options" role="complementary">
+        
+        <!-- Category -->
+        <div class="filter-section">
+          <h5 id="filter-cat-heading">Category <span class="chevron open" aria-hidden="true">▾</span></h5>
+          <div class="filter-group" role="group" aria-labelledby="filter-cat-heading">
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Core" id="cat-core" />
+              <label for="cat-core">Core</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Premium" id="cat-premium" />
+              <label for="cat-premium">Premium</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Analytics" id="cat-analytics" />
+              <label for="cat-analytics">Analytics</label>
+              <span class="filter-count">2</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Developer" id="cat-developer" />
+              <label for="cat-developer">Developer</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Government" id="cat-government" />
+              <label for="cat-government">Government</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Governance" id="cat-governance" />
+              <label for="cat-governance">Governance</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Add-on" id="cat-addon" />
+              <label for="cat-addon">Add-on</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Utility" id="cat-utility" />
+              <label for="cat-utility">Utility</label>
+              <span class="filter-count">1</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" class="category-filter" value="Notification" id="cat-notification" />
+              <label for="cat-notification">Notification</label>
+              <span class="filter-count">1</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="filter-section">
+          <h5 id="filter-price-heading">Max Price <span class="chevron open" aria-hidden="true">▾</span></h5>
+          <div class="price-range-labels" aria-hidden="true">
+            <span>Free</span><span>₹1000</span>
+          </div>
+          <input type="range" id="price-range" min="0" max="1000" value="1000" step="50"
+            aria-label="Maximum price filter" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="1000" />
+          <div class="price-range-values">
+            <span>₹0</span>
+            <span id="price-value">Any</span>
+          </div>
+        </div>
+
+        <!-- Sort -->
+        <div class="filter-section">
+          <h5 id="sort-heading">Sort By <span class="chevron open" aria-hidden="true">▾</span></h5>
+          <div class="sort-select-wrapper">
+            <select id="sort-select" class="sort-select" aria-label="Sort products by" aria-labelledby="sort-heading">
+              <option value="default">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A–Z</option>
+              <option value="name-desc">Name: Z–A</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="filter-reset" id="filter-reset-btn" aria-label="Reset all filters">✕ Reset Filters</button>
+      </aside>
+
+      <!-- ── Shop Main ──────────────────────────────────────── -->
+      <section class="shop-main" aria-label="Products listing">
+
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <button class="mobile-filter-btn" id="mobile-filter-btn" aria-label="Open filters" aria-expanded="false">
+              ⚙ Filters
+            </button>
+            <p class="results-count">Showing <span id="visible-count">10</span> plans</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div class="view-toggle" role="group" aria-label="View layout">
+              <button class="view-btn active" id="view-grid" aria-label="Grid view" aria-pressed="true">⊞</button>
+              <button class="view-btn" id="view-list" aria-label="List view" aria-pressed="false">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid" role="list" aria-label="Available plans">
+
+          <!-- Basic Reporting -->
+          <article class="product-card reveal" data-id="basic" data-name="Basic Reporting" data-category="Core" data-price="0" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Basic Reporting</div>
+                <div class="product-category">Core · Free</div>
+              </div>
+              <span class="badge badge-popular">Popular</span>
+            </div>
+            <p class="product-card-desc">Submit and track civic issues for free. Perfect for everyday citizens who want to make a difference.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Submit unlimited issues</li>
+              <li>✓ Track issue status</li>
+              <li>✓ Email notifications</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price free-price">Free</div>
+                <span class="product-price-suffix">Forever</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="basic" title="Compare this plan" aria-label="Add Basic Reporting to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Basic Reporting to plan">Get Started</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Priority Reporting -->
+          <article class="product-card reveal" data-id="priority" data-name="Priority Reporting" data-category="Premium" data-price="99" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Priority Reporting</div>
+                <div class="product-category">Premium</div>
+              </div>
+              <span class="badge badge-fast">Fast Track</span>
+            </div>
+            <p class="product-card-desc">Cut the queue. Your urgent issues get prioritized visibility and faster acknowledgment from authorities.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Everything in Basic</li>
+              <li>✓ Priority issue queue</li>
+              <li>✓ Fast processing SLA</li>
+              <li>✓ SMS updates</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹99</div>
+                <span class="product-price-suffix">One-time</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="priority" title="Compare this plan" aria-label="Add Priority Reporting to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Priority Reporting to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Issue Analytics -->
+          <article class="product-card reveal" data-id="analytics" data-name="Issue Analytics" data-category="Analytics" data-price="199" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Issue Analytics</div>
+                <div class="product-category">Analytics</div>
+              </div>
+              <span class="badge badge-new">New</span>
+            </div>
+            <p class="product-card-desc">Deep insights on local civic trends, historical data, and monthly report cards for your area.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Trend graphs</li>
+              <li>✓ Area heatmaps</li>
+              <li>✓ Monthly reports</li>
+              <li>✓ CSV export</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹199</div>
+                <span class="product-price-suffix">per month</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="analytics" title="Compare" aria-label="Add Issue Analytics to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Issue Analytics to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- API Access -->
+          <article class="product-card reveal" data-id="api" data-name="API Access" data-category="Developer" data-price="499" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">API Access</div>
+                <div class="product-category">Developer</div>
+              </div>
+              <span class="badge badge-pro">Pro</span>
+            </div>
+            <p class="product-card-desc">Integrate CivicTrack's civic data into your own apps and services with our developer-friendly REST API.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Full REST API access</li>
+              <li>✓ Webhooks support</li>
+              <li>✓ Sandbox environment</li>
+              <li>✓ 99.9% uptime SLA</li>
+              <li>✓ SDK libraries</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹499</div>
+                <span class="product-price-suffix">per month</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="api" title="Compare" aria-label="Add API Access to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add API Access to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- City Dashboard -->
+          <article class="product-card reveal" data-id="dashboard" data-name="City Dashboard" data-category="Government" data-price="999" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">City Dashboard</div>
+                <div class="product-category">Government</div>
+              </div>
+              <span class="badge badge-enterprise">Enterprise</span>
+            </div>
+            <p class="product-card-desc">Full-featured admin panel for municipalities and city governments to manage issues at scale.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Complete admin panel</li>
+              <li>✓ Custom branding</li>
+              <li>✓ Dedicated support</li>
+              <li>✓ Service-level agreement</li>
+              <li>✓ Full analytics suite</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹999</div>
+                <span class="product-price-suffix">per month</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="dashboard" title="Compare" aria-label="Add City Dashboard to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add City Dashboard to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Verified Badge -->
+          <article class="product-card reveal" data-id="verified" data-name="Verified Badge" data-category="Add-on" data-price="49" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Verified Badge</div>
+                <div class="product-category">Add-on</div>
+              </div>
+              <span class="badge badge-trusted">Trusted</span>
+            </div>
+            <p class="product-card-desc">Stand out as a trusted community reporter. Your reports get a verified checkmark and priority display.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Verified checkmark</li>
+              <li>✓ Priority listing</li>
+              <li>✓ Trust score boost</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹49</div>
+                <span class="product-price-suffix">One-time</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="verified" title="Compare" aria-label="Add Verified Badge to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Verified Badge to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bulk Reporting Tool -->
+          <article class="product-card reveal" data-id="bulk" data-name="Bulk Reporting Tool" data-category="Utility" data-price="299" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Bulk Reporting Tool</div>
+                <div class="product-category">Utility</div>
+              </div>
+              <span class="badge badge-efficient">Efficient</span>
+            </div>
+            <p class="product-card-desc">Power-user tool to upload multiple issues at once via CSV. Perfect for community organizations and NGOs.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ CSV bulk upload</li>
+              <li>✓ Batch geocoding</li>
+              <li>✓ Duplicate checks</li>
+              <li>✓ Bulk status tracking</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹299</div>
+                <span class="product-price-suffix">One-time</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="bulk" title="Compare" aria-label="Add Bulk Reporting Tool to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Bulk Reporting Tool to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SMS Alerts -->
+          <article class="product-card reveal" data-id="sms" data-name="SMS Alerts" data-category="Notification" data-price="29" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">SMS Alerts</div>
+                <div class="product-category">Notification</div>
+              </div>
+              <span class="badge badge-convenient">Convenient</span>
+            </div>
+            <p class="product-card-desc">Never miss an update. Get real-time issue status alerts delivered straight to your mobile phone via SMS.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Status SMS</li>
+              <li>✓ Resolution alerts</li>
+              <li>✓ Custom keywords</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹29</div>
+                <span class="product-price-suffix">per month</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="sms" title="Compare" aria-label="Add SMS Alerts to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add SMS Alerts to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Geo Heatmaps -->
+          <article class="product-card reveal" data-id="heatmap" data-name="Geo Heatmaps" data-category="Analytics" data-price="149" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Geo Heatmaps</div>
+                <div class="product-category">Analytics</div>
+              </div>
+              <span class="badge badge-insightful">Insightful</span>
+            </div>
+            <p class="product-card-desc">Visualize civic problem hotspots in your area with beautiful, real-time geographic heatmaps.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Live heatmap view</li>
+              <li>✓ Time-period filters</li>
+              <li>✓ Shareable maps</li>
+              <li>✓ Embed support</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹149</div>
+                <span class="product-price-suffix">One-time</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="heatmap" title="Compare" aria-label="Add Geo Heatmaps to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Geo Heatmaps to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Community Moderation -->
+          <article class="product-card reveal" data-id="moderation" data-name="Community Moderation" data-category="Governance" data-price="199" role="listitem">
+            <div class="product-card-header">
+              <div>
+                <div class="product-card-name">Community Moderation</div>
+                <div class="product-category">Governance</div>
+              </div>
+              <span class="badge badge-leader">Leader</span>
+            </div>
+            <p class="product-card-desc">Comprehensive moderation tools built for local leaders and community managers who own their area.</p>
+            <ul style="font-size:0.8rem; color:rgba(249,250,251,0.5); display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.5rem;">
+              <li>✓ Approve/reject issues</li>
+              <li>✓ Moderation queue</li>
+              <li>✓ Leader badge</li>
+              <li>✓ Area ownership tools</li>
+            </ul>
+            <div class="product-card-footer">
+              <div>
+                <div class="product-price">₹199</div>
+                <span class="product-price-suffix">per month</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn-compare" data-id="moderation" title="Compare" aria-label="Add Community Moderation to comparison">⇄</button>
+                <button class="btn-add-plan" aria-label="Add Community Moderation to plan">Add to Plan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- No Results -->
+          <div class="no-results" id="no-results" aria-live="polite">
+            <div class="icon" aria-hidden="true">🔍</div>
+            <h3>No plans found</h3>
+            <p>Try adjusting your filters or search terms</p>
+          </div>
+
+        </div><!-- /products-grid -->
+      </section><!-- /shop-main -->
+
+    </div><!-- /shop-layout -->
+  </div><!-- /container -->
+</main>
+
+<!-- ══════════════════════════════════════════════
+     COMPARE BAR
+══════════════════════════════════════════════ -->
+<div id="compare-bar" class="compare-bar" role="region" aria-label="Plan comparison bar" aria-live="polite">
+  <div id="compare-bar-items" class="compare-bar-items"></div>
+  <button id="compare-now-btn" class="btn btn-primary btn-sm" aria-label="Compare selected plans">
+    ⇄ Compare Plans
+  </button>
+  <button id="clear-compare-btn" class="btn btn-ghost btn-sm" onclick="document.getElementById('compare-bar').classList.remove('visible'); document.querySelectorAll('.btn-compare').forEach(b => b.classList.remove('active'));" aria-label="Clear comparison selection">
+    Clear
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     COMPARE MODAL
+══════════════════════════════════════════════ -->
+<div id="compare-modal" class="compare-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+  <div class="compare-modal">
+    <div class="compare-modal-header">
+      <h3 id="compare-modal-title" style="font-size:1.25rem;">⇄ Plan Comparison</h3>
+      <button class="compare-modal-close" id="compare-modal-close" aria-label="Close comparison modal">✕</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="compare-table" aria-label="Plan comparison table">
+        <tbody id="compare-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════════════════ -->
+<section class="faq-section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Got Questions?</span>
+      <h2 id="faq-heading">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="faq-grid">
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+          Can I combine multiple plans?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+          <p>Yes! All plans are modular and designed to work together. You can start with Basic Reporting (free) and layer on add-ons like SMS Alerts, Verified Badge, or Analytics as your needs grow.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          Is there a free trial for premium plans?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+          <p>Absolutely. All paid plans come with a 14-day free trial, no credit card required. You'll have full access to all features during the trial period so you can evaluate properly.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          How does the duplicate detection work?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+          <p>Our AI-powered geo-clustering algorithm groups reports that fall within a 50-metre radius and belong to the same category. When you try to submit a duplicate, you'll be shown the existing report and given the option to upvote it instead.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          What payment methods do you accept?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+          <p>We accept all major payment methods including UPI, Net Banking, Credit/Debit cards (Visa, Mastercard, RuPay), and popular wallets like Paytm and PhonePe. All payments are processed securely.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          Is my data secure and private?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+          <p>Yes. CivicTrack is built with privacy-first principles. We are GDPR-compliant and follow India's PDPB guidelines. Your personal data is never sold to third parties, and you can delete your account and all associated data at any time.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          Can I cancel a subscription anytime?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6">
+          <p>Yes, you can cancel any subscription plan at any time from your account settings. Your access continues until the end of the billing period, and you won't be charged again after cancellation.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="font-size:1.35rem;" aria-label="CivicTrack home">
+          <div class="nav-logo-icon" aria-hidden="true">🏛</div>
+          Civic<span class="accent">Track</span>
+        </a>
+        <p class="tagline">Building Better Cities Together</p>
+        <div class="footer-social" role="list" aria-label="Social media links">
+          <a href="#" class="social-link" aria-label="Twitter" role="listitem">𝕏</a>
+          <a href="#" class="social-link" aria-label="LinkedIn" role="listitem">in</a>
+          <a href="#" class="social-link" aria-label="Facebook" role="listitem">f</a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Shop navigation">
+        <h5>Shop</h5>
+        <ul role="list">
+          <li><a href="shop.html">Services</a></li>
+          <li><a href="shop.html">Pricing</a></li>
+          <li><a href="shop.html">API</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="About navigation">
+        <h5>About</h5>
+        <ul role="list">
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Support navigation">
+        <h5>Support</h5>
+        <ul role="list">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CivicTrack. All rights reserved.</span>
+      <div class="footer-bottom-links" role="list">
+        <a href="#" role="listitem">Terms</a>
+        <a href="#" role="listitem">Privacy</a>
+        <a href="#" role="listitem">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<style>
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+  }
+</style>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
